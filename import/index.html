@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FGM Labs — the technology lab behind allka</title>
+<meta name="description" content="FGM Labs is the technology lab behind allka, the Argentine fashion and design brand. What the lab is today, what Allka Archivo is, what $FGM is for, and the four gates that open the marketplace.">
+<link rel="canonical" href="https://www.fgmrwa.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FGM Labs — where we stand">
+<meta property="og:description" content="The technology lab behind allka. What exists, what doesn't, and the four gates with today's numbers.">
+<meta property="og:url" content="https://www.fgmrwa.com/">
+<meta property="og:image" content="https://www.fgmrwa.com/img/fgm-logo-1000.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FGMLabs">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" type="image/png" href="img/fgm-logo-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  /* Layout: dark editorial page. Sticky nav, two-column hero with the tag plate,
+     then seven sections that mirror the October 11 article, one per heading. */
+  :root{
+    --bg:#0b0b0d; --bg-2:#111114; --bg-3:#17171b;
+    --fg:#ece7dc; --muted:#a39d91; --faint:#6f6a61;
+    --line:rgba(236,231,220,.12); --line-strong:rgba(236,231,220,.26);
+    --gold:#c9a35a; --gold-2:#e7cf8f; --gold-3:#9a7633;
+    --ok:#7fd1a3; --warn:#e3b35c;
+    --font-display:'Bodoni Moda',Didot,'Times New Roman',serif;
+    --font-body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    --wrap:1120px; --r:6px;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:400 16px/1.6 var(--font-body);
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    padding-inline:20px; padding-block:0;
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(201,163,90,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(201,163,90,.05), transparent 60%);
+  }
+  a{color:inherit; text-decoration:none}
+  a:hover{color:var(--gold-2)}
+  h1,h2,h3{margin:0; text-wrap:balance}
+  p{margin:0}
+  ul,ol{margin:0; padding:0; list-style:none}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:3px}
+  .wrap{max-width:var(--wrap); margin:0 auto}
+  .mono{font-family:var(--font-mono)}
+  .eyebrow{
+    font:500 11px/1.4 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+  }
+  .eyebrow.muted{color:var(--muted)}
+  .arw{display:inline-block; margin-left:.35em; transition:transform .15s ease}
+  a:hover .arw{transform:translate(2px,-2px)}
+
+  /* language switch: both languages live in the markup; the root attribute picks one */
+  html[data-lang="en"] [lang="es"]{display:none !important}
+  html[data-lang="es"] [lang="en"]{display:none !important}
+  .lang{display:inline-flex; border:1px solid var(--line-strong); border-radius:999px; overflow:hidden}
+  .lang button{
+    padding:5px 11px; font:600 11px/1.2 var(--font-mono); letter-spacing:.12em; color:var(--muted);
+  }
+  .lang button + button{border-left:1px solid var(--line-strong)}
+  .lang button[aria-pressed="true"]{background:var(--fg); color:var(--bg)}
+
+  /* nav */
+  .nav{
+    position:sticky; top:0; z-index:30; margin-inline:-20px; padding-inline:20px;
+    background:rgba(11,11,13,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; gap:18px; min-height:64px}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand img{
+    width:34px; height:34px; object-fit:cover;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  }
+  .brand .name{font:700 17px/1 var(--font-display); letter-spacing:.02em}
+  .brand .name small{display:block; font:500 9px/1 var(--font-mono); letter-spacing:.3em; color:var(--muted); margin-top:4px}
+  .links{display:flex; gap:22px; margin-left:auto; font-size:13.5px; color:var(--muted)}
+  .links a:hover{color:var(--fg)}
+  .nav-right{display:flex; align-items:center; gap:12px; margin-left:auto}
+  .links + .nav-right{margin-left:0}
+  .btn{
+    display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:var(--r);
+    font:600 13.5px/1.2 var(--font-body); border:1px solid var(--line-strong); white-space:nowrap;
+    transition:background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn:hover{border-color:var(--gold); color:var(--gold-2)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold) 55%,var(--gold-3)); color:#1a1408; border-color:transparent}
+  .btn-gold:hover{color:#000; filter:brightness(1.06)}
+  @media (max-width:900px){ .links{display:none} }
+
+  /* hero */
+  .hero{padding-block:64px 40px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:40px; align-items:center}
+  .hero h1{
+    font:800 clamp(64px,10vw,124px)/.86 var(--font-display); letter-spacing:-.01em; margin-top:18px;
+  }
+  .hero h1 .g{
+    display:block; font-style:italic; font-weight:500;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero h1 .w{display:block; letter-spacing:.02em}
+  .tagline{font:italic 500 clamp(24px,3.4vw,38px)/1.1 var(--font-display); color:var(--muted); margin-top:18px; max-width:18ch}
+  .lede{max-width:56ch; margin-top:22px; font-size:17px; line-height:1.6}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:28px}
+  .chip{
+    display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--line); border-radius:3px;
+    font:500 10.5px/1.3 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+  }
+  .chip i{width:6px; height:6px; border-radius:50%; background:var(--gold)}
+  .chip i.ok{background:var(--ok)}
+  .plate{position:relative; aspect-ratio:4/5; max-width:100%; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; background:var(--bg-2)}
+  .plate img{width:100%; height:100%; object-fit:cover; display:block}
+  .plate figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:10px 14px; display:flex; justify-content:space-between;
+    font:500 10.5px/1.3 var(--font-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--fg);
+    background:linear-gradient(transparent, rgba(11,11,13,.9));
+  }
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-block:40px 24px}
+    .plate{max-width:420px}
+  }
+
+  /* sections */
+  section{padding-block:72px 8px; border-top:1px solid var(--line); margin-top:56px}
+  section:first-of-type{border-top:0; margin-top:0}
+  .sec-head{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-bottom:28px}
+  .sec-head h2{font:600 clamp(30px,4.2vw,46px)/1.05 var(--font-display); letter-spacing:-.01em}
+  .sec-head .n{font:500 11px/1 var(--font-mono); letter-spacing:.2em; color:var(--faint)}
+  .prose{max-width:66ch; display:grid; gap:18px; font-size:17px; line-height:1.65}
+  .prose p strong{font-weight:600; color:var(--fg)}
+  .two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start}
+  @media (max-width:860px){ .two{grid-template-columns:1fr; gap:28px} }
+
+  .letter{position:relative; padding:34px 36px; background:var(--bg-2); border:1px solid var(--line); border-radius:8px; max-width:760px}
+  .letter::before{content:"“"; position:absolute; top:-18px; left:22px; font:400 90px/1 var(--font-display); color:var(--gold); opacity:.55}
+  .letter .date{font:500 11px/1 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:18px}
+  .sig{margin-top:22px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+  .sig .nm{font:italic 500 24px/1 var(--font-display); color:var(--gold-2)}
+  .sig .rl{font:500 11px/1 var(--font-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  @media (max-width:600px){ .letter{padding:26px 22px} }
+
+  .cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px}
+  .card{background:var(--bg-2); border:1px solid var(--line); border-radius:8px; padding:20px; min-width:0; display:grid; gap:10px; align-content:start}
+  .card .k{font:500 10.5px/1 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+  .card h3{font:600 20px/1.2 var(--font-display)}
+  .card p{font-size:14.5px; color:var(--muted); line-height:1.55}
+  @media (max-width:860px){ .cards{grid-template-columns:1fr} }
+
+  .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin-top:26px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--bg-2)}
+  .step{padding:20px; min-width:0; display:grid; gap:8px; align-content:start}
+  .step + .step{border-left:1px solid var(--line)}
+  .step .k{font:500 10.5px/1 var(--font-mono); letter-spacing:.18em; color:var(--faint)}
+  .step h3{font:italic 500 26px/1 var(--font-display); color:var(--gold-2)}
+  .step p{font-size:14.5px; color:var(--muted); line-height:1.55}
+  @media (max-width:700px){
+    .steps{grid-template-columns:1fr}
+    .step + .step{border-left:0; border-top:1px solid var(--line)}
+  }
+
+  .facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:26px}
+  .fact{background:var(--bg-2); padding:16px 18px; min-width:0}
+  .fact .k{font:500 10px/1 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--faint)}
+  .fact .v{margin-top:8px; font:600 15px/1.3 var(--font-body); overflow-wrap:anywhere}
+  .fact .v a{color:var(--gold-2)}
+  @media (max-width:860px){ .facts{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+  .gates{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:26px}
+  .gate{background:var(--bg-2); border:1px solid var(--line); border-radius:8px; padding:22px; min-width:0; display:grid; gap:14px; align-content:start; position:relative}
+  .gate .top{display:flex; align-items:center; gap:12px}
+  .gate .num{font:500 11px/1 var(--font-mono); letter-spacing:.2em; color:var(--gold)}
+  .gate h3{font:600 24px/1.1 var(--font-display)}
+  .gate .status{
+    margin-left:auto; display:inline-flex; align-items:center; gap:6px; padding:4px 9px; border-radius:999px;
+    border:1px solid var(--line-strong); font:600 10px/1.2 var(--font-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); white-space:nowrap;
+  }
+  .gate .status i{width:6px; height:6px; border-radius:50%; background:var(--warn)}
+  .gate .row{display:grid; grid-template-columns:72px minmax(0,1fr); gap:12px; font-size:14.5px; line-height:1.55}
+  .gate .row .k{font:500 10px/1.9 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--faint)}
+  .gate .row.today{padding-top:12px; border-top:1px dashed var(--line)}
+  .gate .row.today .k{color:var(--gold)}
+  .gate .row.today p{color:var(--fg)}
+  .gate .row p{color:var(--muted)}
+  @media (max-width:860px){ .gates{grid-template-columns:1fr} }
+  @media (max-width:420px){ .gate .row{grid-template-columns:1fr; gap:4px} }
+  .score{margin-top:22px; font:italic 500 clamp(20px,2.6vw,26px)/1.3 var(--font-display); color:var(--gold-2); max-width:40ch}
+
+  .timeline{display:grid; gap:0; margin-top:26px; border-top:1px solid var(--line)}
+  .tl{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; padding:20px 0; border-bottom:1px solid var(--line); align-items:start}
+  .tl .d{font:600 13px/1.5 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--gold-2)}
+  .tl .d small{display:block; font-weight:500; font-size:10px; letter-spacing:.16em; color:var(--faint); margin-top:4px}
+  .tl p{font-size:16px; line-height:1.6}
+  .tl .tag{display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:3px 9px; border-radius:999px; border:1px solid rgba(127,209,163,.5); color:var(--ok); font:600 10px/1.3 var(--font-mono); letter-spacing:.14em; text-transform:uppercase}
+  @media (max-width:600px){ .tl{grid-template-columns:1fr; gap:6px} }
+
+  .panel{margin-top:26px; background:var(--bg-2); border:1px solid var(--line-strong); border-radius:8px; padding:26px; display:grid; gap:22px}
+  .contract{display:grid; gap:8px}
+  .contract .k{font:500 10.5px/1 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+  .addr{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+  .addr code{
+    font:500 14px/1.5 var(--font-mono); padding:10px 12px; background:var(--bg); border:1px solid var(--line); border-radius:4px;
+    overflow-wrap:anywhere; flex:1 1 320px; min-width:0;
+  }
+  .copy{padding:10px 14px; border:1px solid var(--line-strong); border-radius:4px; font:600 12px/1.2 var(--font-mono); letter-spacing:.1em; text-transform:uppercase}
+  .copy:hover{border-color:var(--gold); color:var(--gold-2)}
+  .copy[data-done="1"]{border-color:var(--ok); color:var(--ok)}
+  .contract .note{font-size:13.5px; color:var(--muted)}
+  .linkrow{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+  .linkrow a{
+    display:grid; gap:4px; padding:14px 16px; border:1px solid var(--line); border-radius:6px; background:var(--bg); min-width:0;
+    transition:border-color .15s ease;
+  }
+  .linkrow a:hover{border-color:var(--gold); color:var(--fg)}
+  .linkrow .k{font:500 10px/1 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--faint)}
+  .linkrow .v{font:600 15px/1.3 var(--font-body); overflow-wrap:anywhere}
+  .linkrow a:hover .v{color:var(--gold-2)}
+  @media (max-width:860px){ .linkrow{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:420px){ .linkrow{grid-template-columns:1fr} .panel{padding:18px} }
+
+  footer{margin-top:72px; padding-block:28px 40px; border-top:1px solid var(--line); display:grid; gap:14px; color:var(--muted); font-size:13px; line-height:1.6}
+  footer .foot-row{display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center; justify-content:space-between}
+  footer .disc{max-width:78ch}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="FGM Labs — home">
+      <img src="data:image/png;base64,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" alt="" width="34" height="34">
+      <span class="name">FGM<small>LABS</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#stand"><span lang="en">Where we stand</span><span lang="es">Dónde estamos</span></a>
+      <a href="#lab"><span lang="en">The lab</span><span lang="es">El laboratorio</span></a>
+      <a href="#archivo">Allka Archivo</a>
+      <a href="#token">$FGM</a>
+      <a href="#gates"><span lang="en">The gates</span><span lang="es">Las puertas</span></a>
+      <a href="#next"><span lang="en">What's next</span><span lang="es">Qué sigue</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-es" data-set-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn btn-gold" href="#verify"><span lang="en">Verify $FGM</span><span lang="es">Verificar $FGM</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><span lang="en">Technology lab · client zero: allka · Conflux eSpace</span><span lang="es">Laboratorio de tecnología · cliente cero: allka · Conflux eSpace</span></div>
+      <h1><span class="g">FGM</span><span class="w">LABS</span></h1>
+      <p class="tagline"><span lang="en">the technology lab behind allka</span><span lang="es">el laboratorio de tecnología detrás de allka</span></p>
+      <p class="lede" lang="en">FGM Labs is the technology lab behind allka, the Argentine fashion and design brand I co-founded with my brother. We spent this year building allka's commerce stack and selling real clothes with it. The phygital marketplace is designed and waiting on one thing, demand, and I'll show you exactly how we measure it.</p>
+      <p class="lede" lang="es">FGM Labs es el laboratorio de tecnología detrás de allka, la marca argentina de moda y diseño que fundé con mi hermano. Este año lo pasamos construyendo la tecnología de comercio de allka y vendiendo ropa real con ella. El mercado phygital está diseñado y espera una sola cosa, demanda, y les voy a mostrar exactamente cómo la medimos.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#stand"><span lang="en">Where we stand</span><span lang="es">Dónde estamos</span> <span class="arw">↓</span></a>
+        <a class="btn" href="https://allka.com.ar" target="_blank" rel="noopener">allka.com.ar <span class="arw">↗</span></a>
+      </div>
+      <div class="chips">
+        <span class="chip"><i class="ok"></i><span lang="en">Shipped 2026 · storefront, payments, club</span><span lang="es">Salió en 2026 · tienda, pagos, club</span></span>
+        <span class="chip"><i></i><span lang="en">Allka Archivo · designed, not launched</span><span lang="es">Allka Archivo · diseñado, no lanzado</span></span>
+        <span class="chip"><i></i><span lang="en">Next update · Oct 30</span><span lang="es">Próxima actualización · 30 oct</span></span>
+      </div>
+    </div>
+    <figure class="plate">
+      <img src="img/fgm-logo-1000.jpg" alt="FGM logo" loading="eager" width="1000" height="1000">
+      <figcaption><span>FGM × ALLKA</span><span>Buenos Aires · 2026</span></figcaption>
+    </figure>
+  </div>
+
+  <!-- 1 -->
+  <section id="stand">
+    <div class="sec-head">
+      <span class="n">01</span>
+      <h2><span lang="en">Where we stand</span><span lang="es">Dónde estamos</span></h2>
+    </div>
+    <div class="letter">
+      <div class="date"><span lang="en">Published on X · October 11, 2026</span><span lang="es">Publicado en X · 11 de octubre de 2026</span></div>
+      <div class="prose" lang="en">
+        <p>I'm Jhassiel Alcarraz, founder of FGM. Months ago I promised a clear definition of what this is. Here it is, in full: what FGM Labs is today, what Allka Archivo is, and what $FGM is for. It's shorter than a roadmap, and this website now says exactly what the article says: nothing in the present tense that isn't true today.</p>
+        <p>The short version: FGM Labs is the technology lab behind allka, the Argentine fashion and design brand I co-founded with my brother. We spent this year building allka's commerce stack and selling real clothes with it. The phygital marketplace is designed and waiting on one thing, demand, and I'll show you exactly how we measure it.</p>
+      </div>
+      <div class="prose" lang="es">
+        <p>Soy Jhassiel Alcarraz, fundador de FGM. Hace meses prometí una definición clara de qué es esto. Acá está, completa: qué es FGM Labs hoy, qué es Allka Archivo y para qué sirve $FGM. Es más corta que un roadmap, y esta web ahora dice exactamente lo que dice el artículo: nada en presente que no sea verdad hoy.</p>
+        <p>La versión corta: FGM Labs es el laboratorio de tecnología detrás de allka, la marca argentina de moda y diseño que fundé con mi hermano. Este año lo pasamos construyendo la tecnología de comercio de allka y vendiendo ropa real con ella. El mercado phygital está diseñado y espera una sola cosa, demanda, y les voy a mostrar exactamente cómo la medimos.</p>
+      </div>
+      <div class="sig">
+        <span class="nm">Jhassiel Alcarraz</span>
+        <span class="rl"><span lang="en">Founder, FGM · co-founder, allka</span><span lang="es">Fundador de FGM · cofundador de allka</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="lab">
+    <div class="sec-head">
+      <span class="n">02</span>
+      <h2><span lang="en">What FGM Labs is today</span><span lang="es">Qué es FGM Labs hoy</span></h2>
+    </div>
+    <div class="prose" lang="en">
+      <p>Two founders, my brother Bequer (allka's creative director) and me, with a working team of in-house people and outside providers. We build commerce technology for a real brand and test it on real sales, every week.</p>
+      <p><strong>Shipped for allka in 2026:</strong></p>
+    </div>
+    <div class="prose" lang="es">
+      <p>Dos fundadores, mi hermano Bequer (director creativo de allka) y yo, con un equipo de trabajo de gente interna y proveedores externos. Construimos tecnología de comercio para una marca real y la probamos en ventas reales, todas las semanas.</p>
+      <p><strong>Lo que salió para allka en 2026:</strong></p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="k"><span lang="en">Storefront</span><span lang="es">Tienda</span></span>
+        <h3>allka.com.ar</h3>
+        <p lang="en">A new storefront at allka.com.ar: a custom front end on top of the brand's existing store.</p>
+        <p lang="es">Una tienda nueva en allka.com.ar: un front end propio sobre la tienda que la marca ya tenía.</p>
+      </div>
+      <div class="card">
+        <span class="k"><span lang="en">Payments</span><span lang="es">Pagos</span></span>
+        <h3><span lang="en">Cards + crypto</span><span lang="es">Tarjeta + cripto</span></h3>
+        <p lang="en">International card payments (Stripe, through Wava) and crypto payments (Talo), live at checkout.</p>
+        <p lang="es">Pagos internacionales con tarjeta (Stripe, a través de Wava) y pagos en cripto (Talo), activos en el checkout.</p>
+      </div>
+      <div class="card">
+        <span class="k"><span lang="en">Membership</span><span lang="es">Membresía</span></span>
+        <h3>ALLKA CLUB</h3>
+        <p lang="en">A membership for Argentine residents with free shipping and 48-hour early access to drops.</p>
+        <p lang="es">Una membresía solo para residentes en Argentina, con envío gratis y acceso anticipado de 48 horas a los drops.</p>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:26px">
+      <p lang="en">That's the lab's business today, and I'm not dressing it up: allka is client zero, and for now the only one. Every tool earns its place on a brand with real customers before it becomes anything else.</p>
+      <p lang="es">Ese es el negocio del laboratorio hoy, y no lo voy a maquillar: allka es el cliente cero, y por ahora el único. Cada herramienta se gana su lugar en una marca con clientes reales antes de ser cualquier otra cosa.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="archivo">
+    <div class="sec-head">
+      <span class="n">03</span>
+      <h2><span lang="en">What Allka Archivo is</span><span lang="es">Qué es Allka Archivo</span></h2>
+    </div>
+    <div class="prose" lang="en">
+      <p>Allka Archivo is the marketplace we're building toward: numbered design pieces you buy in stablecoin, hold or trade on-chain, and claim as a physical garment when you want it. Only pieces by allka's designers, made by allka. Collaborations with outside designers may come later; the focus is allka.</p>
+      <p>The design is done. Three steps: mint, archive, claim.</p>
+    </div>
+    <div class="prose" lang="es">
+      <p>Allka Archivo es el mercado hacia el que construimos: piezas de diseño numeradas que comprás en stablecoin, guardás o negociás on-chain, y reclamás como prenda física cuando quieras. Solo piezas de los diseñadores de allka, hechas por allka. Las colaboraciones con diseñadores externos pueden venir después; el foco es allka.</p>
+      <p>El diseño está terminado. Tres pasos: mint, archivo, reclamo.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="k">01</span>
+        <h3>Mint</h3>
+        <p lang="en">A share of every mint is reserved to make the garment when it's claimed.</p>
+        <p lang="es">Una parte de cada mint se reserva para confeccionar la prenda cuando se reclama.</p>
+      </div>
+      <div class="step">
+        <span class="k">02</span>
+        <h3><span lang="en">Archive</span><span lang="es">Archivo</span></h3>
+        <p lang="en">Pieces are made to order, so there's never dead stock.</p>
+        <p lang="es">Las piezas se hacen a pedido, así que nunca hay stock muerto.</p>
+      </div>
+      <div class="step">
+        <span class="k">03</span>
+        <h3><span lang="en">Claim</span><span lang="es">Reclamo</span></h3>
+        <p lang="en">You give a name and an address once, at delivery, and you get a real invoice and a real export wherever you are.</p>
+        <p lang="es">Das nombre y dirección una sola vez, al momento de la entrega, y recibís una factura real y una exportación real estés donde estés.</p>
+      </div>
+    </div>
+    <div class="prose" style="margin-top:26px">
+      <p lang="en">What it needs now is a market for scarce pieces, and I'd rather earn that than fake it. allka has sold out runs of about 80 pieces in weeks. At today's runs of 200 or more, pieces take months. Resales happen, in a WhatsApp group, 4 or 5 a month, at about retail. That's a brand with real demand, and the next step is turning demand into scarcity. Until the gates below are open, there is no genesis drop and no date. When they are, the Archive gets built fast, because it's already designed.</p>
+      <p lang="es">Lo que necesita ahora es un mercado de piezas escasas, y prefiero ganármelo antes que fingirlo. allka agotó tandas de unas 80 piezas en semanas. Con las tandas de hoy, de 200 o más, las piezas tardan meses. Hay reventas, en un grupo de WhatsApp, 4 o 5 por mes, a precio de lista. Eso es una marca con demanda real, y el próximo paso es convertir demanda en escasez. Hasta que las puertas de abajo estén abiertas, no hay drop génesis ni fecha. Cuando lo estén, el Archivo se construye rápido, porque ya está diseñado.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="token">
+    <div class="sec-head">
+      <span class="n">04</span>
+      <h2><span lang="en">What $FGM is for</span><span lang="es">Para qué sirve $FGM</span></h2>
+    </div>
+    <div class="prose" lang="en">
+      <p>$FGM is how you're early to what the lab builds. It lives on Conflux eSpace, trades on Swappi, and yes, it was born as a meme in tribute to Forgivenever. On-chain it still carries that name, and I'm fine with that: the name is the origin, the work is the point.</p>
+      <p>Holding it gets you the first word on what we build and first access to allka's crypto editions when they exist. Burns continue as before: when the lab earns, part of it buys $FGM and sends it to the zero address, and every burn gets posted on @FGMLabs with its transaction. That's a supply mechanism, and I'll keep calling it that. No dividends, no revenue share, no promises on price. If you're here for a quick flip, this isn't the place for you. If you're here to watch something get built, you're early.</p>
+    </div>
+    <div class="prose" lang="es">
+      <p>$FGM es la forma de llegar temprano a lo que construye el laboratorio. Vive en Conflux eSpace, se opera en Swappi y sí, nació como un meme en tributo a Forgivenever. On-chain sigue llevando ese nombre, y estoy bien con eso: el nombre es el origen, el trabajo es el punto.</p>
+      <p>Tenerlo te da la primera palabra sobre lo que construimos y el primer acceso a las ediciones cripto de allka cuando existan. Las quemas siguen como hasta ahora: cuando el laboratorio gana, una parte compra $FGM y lo manda a la dirección cero, y cada quema se publica en @FGMLabs con su transacción. Es un mecanismo de oferta, y lo voy a seguir llamando así. Sin dividendos, sin reparto de ingresos, sin promesas de precio. Si venís por una ganancia rápida, este no es el lugar para vos. Si venís a ver cómo se construye algo, llegaste temprano.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="k"><span lang="en">Network</span><span lang="es">Red</span></div><div class="v">Conflux eSpace</div></div>
+      <div class="fact"><div class="k">DEX</div><div class="v"><a href="https://app.swappi.io/#/swap?outputCurrency=0x630427E7241cB373F508D3b0c653d57280e5De81" target="_blank" rel="noopener">Swappi · FGM / CFX <span class="arw">↗</span></a></div></div>
+      <div class="fact"><div class="k"><span lang="en">Burns</span><span lang="es">Quemas</span></div><div class="v"><a href="https://x.com/FGMLabs" target="_blank" rel="noopener"><span lang="en">Posted on @FGMLabs</span><span lang="es">Publicadas en @FGMLabs</span> <span class="arw">↗</span></a></div></div>
+      <div class="fact"><div class="k"><span lang="en">What it is</span><span lang="es">Qué es</span></div><div class="v"><span lang="en">Utility and community token</span><span lang="es">Token de utilidad y comunidad</span></div></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="gates">
+    <div class="sec-head">
+      <span class="n">05</span>
+      <h2><span lang="en">The gates</span><span lang="es">Las puertas</span></h2>
+    </div>
+    <div class="prose">
+      <p lang="en">Allka Archivo opens when all four are true. Each gate has today's number next to it, and every monthly update reports where it stands, so you can hold me to them.</p>
+      <p lang="es">Allka Archivo abre cuando las cuatro sean verdad. Cada puerta lleva al lado el número de hoy, y cada actualización mensual informa cómo va, para que me puedan tomar la palabra.</p>
+    </div>
+    <div class="gates">
+      <article class="gate">
+        <div class="top"><span class="num">GATE 01</span><h3><span lang="en">Sell-outs</span><span lang="es">Agotados</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
+        <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">Runs of 200 or more pieces selling out within weeks.</p><p lang="es">Tandas de 200 piezas o más que se agotan en semanas.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">Runs of about 80 have; runs of 200 or more take months.</p><p lang="es">Las de unas 80 lo lograron; las de 200 o más tardan meses.</p></div>
+      </article>
+      <article class="gate">
+        <div class="top"><span class="num">GATE 02</span><h3><span lang="en">Organic resale</span><span lang="es">Reventa orgánica</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
+        <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">allka pieces resold above retail, regularly, without us doing anything.</p><p lang="es">Piezas de allka revendidas por encima del precio de lista, con regularidad, sin que hagamos nada.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">4 or 5 resales a month, at about retail.</p><p lang="es">4 o 5 reventas por mes, a precio de lista.</p></div>
+      </article>
+      <article class="gate">
+        <div class="top"><span class="num">GATE 03</span><h3><span lang="en">Demand abroad</span><span lang="es">Demanda afuera</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
+        <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">10 orders a month from outside Argentina through the current checkout.</p><p lang="es">10 pedidos por mes desde fuera de Argentina por el checkout actual.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">10 this year, from Mexico, Chile, Spain, Switzerland, the US and Uruguay.</p><p lang="es">10 en el año, de México, Chile, España, Suiza, Estados Unidos y Uruguay.</p></div>
+      </article>
+      <article class="gate">
+        <div class="top"><span class="num">GATE 04</span><h3><span lang="en">Structure</span><span lang="es">Estructura</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
+        <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">The legal and tax setup validated and paid for, so a holder claiming a garment gets a real invoice and a real export in any country.</p><p lang="es">El armado legal e impositivo validado y pagado, para que un holder que reclama una prenda reciba una factura real y una exportación real en cualquier país.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">allka invoices and exports; the Archive's own setup is not started.</p><p lang="es">allka factura y exporta; el armado propio del Archivo no está empezado.</p></div>
+      </article>
+    </div>
+    <p class="score"><span lang="en">Four gates, four numbers. The work of the next months is moving them.</span><span lang="es">Cuatro puertas, cuatro números. El trabajo de los próximos meses es moverlos.</span></p>
+  </section>
+
+  <!-- 6 -->
+  <section id="next">
+    <div class="sec-head">
+      <span class="n">06</span>
+      <h2><span lang="en">What's next</span><span lang="es">Qué sigue</span></h2>
+    </div>
+    <div class="prose">
+      <p lang="en">Dates we control, so you can check them:</p>
+      <p lang="es">Fechas que controlamos, para que las puedan verificar:</p>
+    </div>
+    <div class="timeline">
+      <div class="tl">
+        <div class="d"><span lang="en">October 18</span><span lang="es">18 de octubre</span><small>2026</small></div>
+        <div>
+          <p lang="en">fgmrwa.com rewritten to say exactly this. Nothing in the present tense that isn't true today.</p>
+          <p lang="es">fgmrwa.com reescrita para decir exactamente esto. Nada en presente que no sea verdad hoy.</p>
+          <span class="tag"><span lang="en">Done · you're reading it</span><span lang="es">Hecho · la estás leyendo</span></span>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="d"><span lang="en">October 30</span><span lang="es">30 de octubre</span><small><span lang="en">then the last Friday of every month</span><span lang="es">y el último viernes de cada mes</span></small></div>
+        <div>
+          <p lang="en">An update from @FGMLabs. What shipped, what didn't, where the four gates stand.</p>
+          <p lang="es">Una actualización desde @FGMLabs. Qué salió, qué no, cómo están las cuatro puertas.</p>
+        </div>
+      </div>
+      <div class="tl">
+        <div class="d"><span lang="en">November</span><span lang="es">Noviembre</span><small>2026</small></div>
+        <div>
+          <p lang="en">allka's next drop. Crypto is already live at checkout; this is the first drop where we say so out loud.</p>
+          <p lang="es">El próximo drop de allka. El pago en cripto ya está activo en el checkout; este es el primer drop en el que lo decimos en voz alta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="verify">
+    <div class="sec-head">
+      <span class="n">07</span>
+      <h2><span lang="en">How to follow and verify</span><span lang="es">Cómo seguir y verificar</span></h2>
+    </div>
+    <div class="panel">
+      <div class="contract">
+        <span class="k"><span lang="en">Official $FGM contract · Conflux eSpace</span><span lang="es">Contrato oficial de $FGM · Conflux eSpace</span></span>
+        <div class="addr">
+          <code id="contract">0x630427E7241cB373F508D3b0c653d57280e5De81</code>
+          <button type="button" class="copy" id="copy-btn" data-copy="0x630427E7241cB373F508D3b0c653d57280e5De81"><span lang="en">Copy</span><span lang="es">Copiar</span></button>
+        </div>
+        <p class="note"><span lang="en">Only this address is $FGM. Verify it on the explorer before trading.</span><span lang="es">Solo esta dirección es $FGM. Verificala en el explorador antes de operar.</span></p>
+      </div>
+      <div class="linkrow">
+        <a href="https://evm.confluxscan.io/token/0x630427E7241cB373F508D3b0c653d57280e5De81" target="_blank" rel="noopener"><span class="k"><span lang="en">Verify</span><span lang="es">Verificar</span></span><span class="v">ConfluxScan <span class="arw">↗</span></span></a>
+        <a href="https://app.swappi.io/#/swap?outputCurrency=0x630427E7241cB373F508D3b0c653d57280e5De81" target="_blank" rel="noopener"><span class="k"><span lang="en">Trade</span><span lang="es">Operar</span></span><span class="v">Swappi <span class="arw">↗</span></span></a>
+        <a href="https://x.com/FGMLabs" target="_blank" rel="noopener"><span class="k"><span lang="en">Updates</span><span lang="es">Actualizaciones</span></span><span class="v">@FGMLabs <span class="arw">↗</span></span></a>
+        <a href="https://allka.com.ar" target="_blank" rel="noopener"><span class="k"><span lang="en">The brand</span><span lang="es">La marca</span></span><span class="v">allka.com.ar <span class="arw">↗</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-row">
+      <span class="eyebrow muted">FGM LABS · Buenos Aires · Conflux eSpace</span>
+      <span class="mono" style="font-size:11px; letter-spacing:.12em">© <span id="year">2026</span> FGM LABS</span>
+    </div>
+    <p class="disc" lang="en">$FGM is a utility and community token, not an investment. It pays no dividends and shares no revenue. Burns are discretionary operational decisions of the lab, a supply mechanism, not a payout. Nothing on this page is financial advice. Crypto assets are volatile: only take part with what you can afford to lose. Always verify the contract address before trading.</p>
+    <p class="disc" lang="es">$FGM es un token de utilidad y comunidad, no una inversión. No paga dividendos ni reparte ingresos. Las quemas son decisiones operativas discrecionales del laboratorio, un mecanismo de oferta, no un pago. Nada de esta página es asesoramiento financiero. Los criptoactivos son volátiles: participá solo con lo que puedas permitirte perder. Verificá siempre la dirección del contrato antes de operar.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var KEY = 'fgm-lang';
+  function setLang(l, store){
+    l = (l === 'es') ? 'es' : 'en';
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l);
+    var bs = document.querySelectorAll('[data-set-lang]');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-set-lang') === l ? 'true' : 'false');
+    document.title = (l === 'es') ? 'FGM Labs — el laboratorio de tecnología detrás de allka' : 'FGM Labs — the technology lab behind allka';
+    if (store) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  }
+  var initial = 'en';
+  try { initial = localStorage.getItem(KEY) || ''; } catch (e) {}
+  if (!initial) {
+    var q = (location.search.match(/[?&]lang=(en|es)/) || [])[1];
+    if (q) initial = q;
+    else if (location.hash === '#es') initial = 'es';
+    else initial = (navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+  }
+  setLang(initial, false);
+  var bs = document.querySelectorAll('[data-set-lang]');
+  for (var i = 0; i < bs.length; i++) bs[i].addEventListener('click', function(){ setLang(this.getAttribute('data-set-lang'), true); });
+
+  var btn = document.getElementById('copy-btn');
+  if (btn) btn.addEventListener('click', function(){
+    var v = btn.getAttribute('data-copy');
+    var done = function(){ btn.setAttribute('data-done', '1'); setTimeout(function(){ btn.removeAttribute('data-done'); }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(done, function(){ selectCode(); });
+    } else { selectCode(); }
+    function selectCode(){
+      var c = document.getElementById('contract'); var r = document.createRange(); r.selectNodeContents(c);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+  });
+
+  var y = document.getElementById('year'); if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

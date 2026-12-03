@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FGM Labs — the technology lab behind allka</title>
 <meta name="description" content="FGM Labs is the technology lab behind allka, the Argentine fashion and design brand. What the lab is today, what Allka Archivo is, what $FGM is for, and the four gates that open the marketplace.">
-<link rel="canonical" href="https://www.fgmrwa.com/">
+<link rel="canonical" href="https://fgmlabs.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FGM Labs — where we stand">
 <meta property="og:description" content="The technology lab behind allka. What exists, what doesn't, and the four gates with today's numbers.">
-<meta property="og:url" content="https://www.fgmrwa.com/">
-<meta property="og:image" content="https://www.fgmrwa.com/img/fgm-logo-1000.jpg">
+<meta property="og:url" content="https://fgmlabs.github.io/">
+<meta property="og:image" content="https://fgmlabs.github.io/img/fgm-logo-1000.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@FGMLabs">
 <meta name="theme-color" content="#0b0b0d">
@@ -231,6 +231,22 @@
   footer{margin-top:72px; padding-block:28px 40px; border-top:1px solid var(--line); display:grid; gap:14px; color:var(--muted); font-size:13px; line-height:1.6}
   footer .foot-row{display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center; justify-content:space-between}
   footer .disc{max-width:78ch}
+
+  /* what moved since the October article, and a gate that is open */
+  .update{margin-top:44px; max-width:760px}
+  .update .prose{margin-top:14px}
+  .update .timeline{margin-top:20px}
+  .gate .status.open{border-color:rgba(127,209,163,.5); color:var(--ok)}
+  .gate .status.open i{background:var(--ok)}
+
+  /* the top bar fits the narrowest phones (it used to push the page 26px wider at 320px) */
+  @media (max-width:370px){
+    .nav-in{gap:8px}
+    .nav-right{gap:8px}
+    .nav .btn{padding:9px 9px; font-size:12px}
+    .nav .lang button{padding:5px 7px}
+    .brand{gap:7px}
+  }
 </style>
 </head>
 <body>
@@ -266,16 +282,16 @@
       <div class="eyebrow"><span lang="en">Technology lab · client zero: allka · Conflux eSpace</span><span lang="es">Laboratorio de tecnología · cliente cero: allka · Conflux eSpace</span></div>
       <h1><span class="g">FGM</span><span class="w">LABS</span></h1>
       <p class="tagline"><span lang="en">the technology lab behind allka</span><span lang="es">el laboratorio de tecnología detrás de allka</span></p>
-      <p class="lede" lang="en">FGM Labs is the technology lab behind allka, the Argentine fashion and design brand I co-founded with my brother. We spent this year building allka's commerce stack and selling real clothes with it. The phygital marketplace is designed and waiting on one thing, demand, and I'll show you exactly how we measure it.</p>
-      <p class="lede" lang="es">FGM Labs es el laboratorio de tecnología detrás de allka, la marca argentina de moda y diseño que fundé con mi hermano. Este año lo pasamos construyendo la tecnología de comercio de allka y vendiendo ropa real con ella. El mercado phygital está diseñado y espera una sola cosa, demanda, y les voy a mostrar exactamente cómo la medimos.</p>
+      <p class="lede" lang="en">FGM Labs is the technology lab behind allka, the Argentine fashion and design brand I co-founded with my brother. We spent this year building allka's commerce stack and selling real clothes with it. The phygital marketplace, Allka Archivo, is being built in the open on Conflux testnet. It launches when the demand is there, and I'll show you exactly how we measure it.</p>
+      <p class="lede" lang="es">FGM Labs es el laboratorio de tecnología detrás de allka, la marca argentina de moda y diseño que fundé con mi hermano. Este año lo pasamos construyendo la tecnología de comercio de allka y vendiendo ropa real con ella. El mercado phygital, Allka Archivo, se está construyendo a la vista de todos en la testnet de Conflux. Se lanza cuando esté la demanda, y les voy a mostrar exactamente cómo la medimos.</p>
       <div class="cta">
         <a class="btn btn-gold" href="#stand"><span lang="en">Where we stand</span><span lang="es">Dónde estamos</span> <span class="arw">↓</span></a>
         <a class="btn" href="https://allka.com.ar" target="_blank" rel="noopener">allka.com.ar <span class="arw">↗</span></a>
       </div>
       <div class="chips">
         <span class="chip"><i class="ok"></i><span lang="en">Shipped 2026 · storefront, payments, club</span><span lang="es">Salió en 2026 · tienda, pagos, club</span></span>
-        <span class="chip"><i></i><span lang="en">Allka Archivo · designed, not launched</span><span lang="es">Allka Archivo · diseñado, no lanzado</span></span>
-        <span class="chip"><i></i><span lang="en">Next update · Oct 30</span><span lang="es">Próxima actualización · 30 oct</span></span>
+        <span class="chip"><i></i><span lang="en">Allka Archivo · open source, on testnet</span><span lang="es">Allka Archivo · código abierto, en testnet</span></span>
+        <span class="chip"><i></i><span lang="en">Latest update · Nov 27</span><span lang="es">Última actualización · 27 nov</span></span>
       </div>
     </div>
     <figure class="plate">
@@ -303,6 +319,77 @@
       <div class="sig">
         <span class="nm">Jhassiel Alcarraz</span>
         <span class="rl"><span lang="en">Founder, FGM · co-founder, allka</span><span lang="es">Fundador de FGM · cofundador de allka</span></span>
+      </div>
+    </div>
+    <div class="update" id="update">
+      <div class="eyebrow"><span lang="en">Update · December 3, 2026</span><span lang="es">Actualización · 3 de diciembre de 2026</span></div>
+      <div class="prose">
+        <p lang="en">What moved since the article. Everything below was published on @FGMLabs first.</p>
+        <p lang="es">Lo que se movió desde el artículo. Todo lo de abajo se publicó primero en @FGMLabs.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl">
+          <div class="d"><span lang="en">November 4</span><span lang="es">4 de noviembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">Buybacks restarted. Between November 4 and 27 the FGM Labs wallet bought back 11.82M $FGM on the open market in 7 buys, about 1.18% of the total supply.</p>
+            <p lang="es">Volvieron las recompras. Entre el 4 y el 27 de noviembre la billetera de FGM Labs recompró 11,82 millones de $FGM en el mercado abierto en 7 compras, cerca del 1,18% del suministro total.</p>
+            <a class="tag" href="https://evm.confluxscan.org/address/0x6a3fbd37c59b3a2937130ce0c365f52a5ee4ecd1" target="_blank" rel="noopener"><span lang="en">Every transaction on ConfluxScan</span><span lang="es">Cada transacción en ConfluxScan</span> <span class="arw">↗</span></a>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="d"><span lang="en">Mid-November</span><span lang="es">Mediados de noviembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">We met Forgiven, co-founder of Conflux, and the Conflux LATAM team to walk them through FGM in depth. Forgiven later backed us publicly on X.</p>
+            <p lang="es">Nos reunimos con Forgiven, cofundador de Conflux, y con el equipo de Conflux LATAM para mostrarles FGM en detalle. Después Forgiven nos respaldó públicamente en X.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="d"><span lang="en">November 17</span><span lang="es">17 de noviembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">First gate open: Structure. The legal and tax setup to sell and export is complete. The other three are still closed.</p>
+            <p lang="es">Primera puerta abierta: Estructura. El armado legal e impositivo para vender y exportar está completo. Las otras tres siguen cerradas.</p>
+            <a class="tag" href="https://x.com/FGMLabs/status/2122868242268274960" target="_blank" rel="noopener"><span lang="en">Gates update</span><span lang="es">Actualización de las puertas</span> <span class="arw">↗</span></a>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="d"><span lang="en">November 25</span><span lang="es">25 de noviembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">$FGM entered the official token list of Swappi, Conflux's largest DEX: search FGM and it's there, logo and all. Our liquidity is locked on Swappi.</p>
+            <p lang="es">$FGM entró en la lista oficial de tokens de Swappi, el DEX más grande de Conflux: buscás FGM y aparece, con logo y todo. Nuestra liquidez está bloqueada en Swappi.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="d"><span lang="en">November 27</span><span lang="es">27 de noviembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">The November update. We proposed to the Conflux team a card checkout for NFTs on eSpace, settled in USDT0, with Allka Archivo as the pilot. Caudal, Conflux's blockchain magazine, asked for our story.</p>
+            <p lang="es">La actualización de noviembre. Le propusimos al equipo de Conflux un checkout con tarjeta para NFT en eSpace, liquidado en USDT0, con Allka Archivo como piloto. Caudal, la revista de blockchain de Conflux, nos pidió nuestra historia.</p>
+            <a class="tag" href="https://x.com/FGMLabs/status/2126245854486859841" target="_blank" rel="noopener"><span lang="en">Read the update</span><span lang="es">Leer la actualización</span> <span class="arw">↗</span></a>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="d"><span lang="en">November 30</span><span lang="es">30 de noviembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">Allka Archivo went open source (MIT): contracts with 378 tests, live on Conflux eSpace testnet. Its official account is @AllkaStudio.</p>
+            <p lang="es">Allka Archivo pasó a código abierto (MIT): contratos con 378 tests, funcionando en la testnet de Conflux eSpace. Su cuenta oficial es @AllkaStudio.</p>
+            <a class="tag" href="https://github.com/FGMLabs/allka-archivo" target="_blank" rel="noopener"><span lang="en">Code on GitHub</span><span lang="es">Código en GitHub</span> <span class="arw">↗</span></a>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="d"><span lang="en">December 1</span><span lang="es">1 de diciembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">We burned 2,000,000 $FGM. Total burned so far: 7,256,879 $FGM, 0.73% of the supply.</p>
+            <p lang="es">Quemamos 2.000.000 de $FGM. Total quemado hasta hoy: 7.256.879 $FGM, el 0,73% del suministro.</p>
+            <a class="tag" href="https://x.com/FGMLabs/status/2127725533035200806" target="_blank" rel="noopener"><span lang="en">How buyback and burn work</span><span lang="es">Cómo funcionan la recompra y la quema</span> <span class="arw">↗</span></a>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="d"><span lang="en">December 2</span><span lang="es">2 de diciembre</span><small>2026</small></div>
+          <div>
+            <p lang="en">First look at My Profile on the test site: a 3D character you dress with real allka pieces. It's a prototype, on Conflux testnet.</p>
+            <p lang="es">Primer vistazo a Mi Perfil en el sitio de prueba: un personaje 3D que vestís con prendas reales de allka. Es un prototipo, en la testnet de Conflux.</p>
+            <a class="tag" href="https://archivo.allka.com.ar" target="_blank" rel="noopener"><span lang="en">Try it</span><span lang="es">Probalo</span> <span class="arw">↗</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -355,11 +442,11 @@
     </div>
     <div class="prose" lang="en">
       <p>Allka Archivo is the marketplace we're building toward: numbered design pieces you buy in stablecoin, hold or trade on-chain, and claim as a physical garment when you want it. Only pieces by allka's designers, made by allka. Collaborations with outside designers may come later; the focus is allka.</p>
-      <p>The design is done. Three steps: mint, archive, claim.</p>
+      <p>The design is done and the build is public: open-source contracts (MIT) with 378 tests, live on Conflux eSpace testnet since November. Three steps: mint, archive, claim.</p>
     </div>
     <div class="prose" lang="es">
       <p>Allka Archivo es el mercado hacia el que construimos: piezas de diseño numeradas que comprás en stablecoin, guardás o negociás on-chain, y reclamás como prenda física cuando quieras. Solo piezas de los diseñadores de allka, hechas por allka. Las colaboraciones con diseñadores externos pueden venir después; el foco es allka.</p>
-      <p>El diseño está terminado. Tres pasos: mint, archivo, reclamo.</p>
+      <p>El diseño está terminado y la construcción es pública: contratos de código abierto (MIT) con 378 tests, funcionando en la testnet de Conflux eSpace desde noviembre. Tres pasos: mint, archivo, reclamo.</p>
     </div>
     <div class="steps">
       <div class="step">
@@ -382,8 +469,8 @@
       </div>
     </div>
     <div class="prose" style="margin-top:26px">
-      <p lang="en">What it needs now is a market for scarce pieces, and I'd rather earn that than fake it. allka has sold out runs of about 80 pieces in weeks. At today's runs of 200 or more, pieces take months. Resales happen, in a WhatsApp group, 4 or 5 a month, at about retail. That's a brand with real demand, and the next step is turning demand into scarcity. Until the gates below are open, there is no genesis drop and no date. When they are, the Archive gets built fast, because it's already designed.</p>
-      <p lang="es">Lo que necesita ahora es un mercado de piezas escasas, y prefiero ganármelo antes que fingirlo. allka agotó tandas de unas 80 piezas en semanas. Con las tandas de hoy, de 200 o más, las piezas tardan meses. Hay reventas, en un grupo de WhatsApp, 4 o 5 por mes, a precio de lista. Eso es una marca con demanda real, y el próximo paso es convertir demanda en escasez. Hasta que las puertas de abajo estén abiertas, no hay drop génesis ni fecha. Cuando lo estén, el Archivo se construye rápido, porque ya está diseñado.</p>
+      <p lang="en">What it needs now is a market for scarce pieces, and I'd rather earn that than fake it. allka has sold out runs of about 80 pieces in weeks. At today's runs of 200 or more, pieces take months. Resales happen, in a WhatsApp group, 4 or 5 a month, at about retail. That's a brand with real demand, and the next step is turning demand into scarcity. The build restarted from scratch in November and runs on testnet today, with test money and test pieces. The launch still waits for the gates: until they are open, there is no genesis drop and no date.</p>
+      <p lang="es">Lo que necesita ahora es un mercado de piezas escasas, y prefiero ganármelo antes que fingirlo. allka agotó tandas de unas 80 piezas en semanas. Con las tandas de hoy, de 200 o más, las piezas tardan meses. Hay reventas, en un grupo de WhatsApp, 4 o 5 por mes, a precio de lista. Eso es una marca con demanda real, y el próximo paso es convertir demanda en escasez. La construcción arrancó de cero en noviembre y hoy corre en testnet, con plata y piezas de prueba. El lanzamiento sigue esperando a las puertas: hasta que estén abiertas, no hay drop génesis ni fecha.</p>
     </div>
   </section>
 
@@ -394,18 +481,22 @@
       <h2><span lang="en">What $FGM is for</span><span lang="es">Para qué sirve $FGM</span></h2>
     </div>
     <div class="prose" lang="en">
-      <p>$FGM is how you're early to what the lab builds. It lives on Conflux eSpace, trades on Swappi, and yes, it was born as a meme in tribute to Forgivenever. On-chain it still carries that name, and I'm fine with that: the name is the origin, the work is the point.</p>
-      <p>Holding it gets you the first word on what we build and first access to allka's crypto editions when they exist. Burns continue as before: when the lab earns, part of it buys $FGM and sends it to the zero address, and every burn gets posted on @FGMLabs with its transaction. That's a supply mechanism, and I'll keep calling it that. No dividends, no revenue share, no promises on price. If you're here for a quick flip, this isn't the place for you. If you're here to watch something get built, you're early.</p>
+      <p>$FGM is how you're early to what the lab builds. It lives on Conflux eSpace, trades on Swappi (on its official token list since November 25), and yes, it was born as a meme in tribute to Forgivenever. On-chain it still carries that name, and I'm fine with that: the name is the origin, the work is the point.</p>
+      <p>Holding it gets you the first word on what we build and first access to allka's crypto editions when they exist. Buybacks and burns work like this: when the lab gets paid for its work, part of that money buys $FGM on Swappi, on the open market. We burn part of it, and the rest stays in the FGM Labs wallet, public and on-chain, to fund what we build next. Every burn gets posted on @FGMLabs with its transaction. When Allka Archivo goes live, 2% of every transaction there will go to FGM Labs, and part of it will buy back and burn $FGM. That's a supply mechanism, and I'll keep calling it that. No dividends, no revenue share, no promises on price. If you're here for a quick flip, this isn't the place for you. If you're here to watch something get built, you're early.</p>
     </div>
     <div class="prose" lang="es">
-      <p>$FGM es la forma de llegar temprano a lo que construye el laboratorio. Vive en Conflux eSpace, se opera en Swappi y sí, nació como un meme en tributo a Forgivenever. On-chain sigue llevando ese nombre, y estoy bien con eso: el nombre es el origen, el trabajo es el punto.</p>
-      <p>Tenerlo te da la primera palabra sobre lo que construimos y el primer acceso a las ediciones cripto de allka cuando existan. Las quemas siguen como hasta ahora: cuando el laboratorio gana, una parte compra $FGM y lo manda a la dirección cero, y cada quema se publica en @FGMLabs con su transacción. Es un mecanismo de oferta, y lo voy a seguir llamando así. Sin dividendos, sin reparto de ingresos, sin promesas de precio. Si venís por una ganancia rápida, este no es el lugar para vos. Si venís a ver cómo se construye algo, llegaste temprano.</p>
+      <p>$FGM es la forma de llegar temprano a lo que construye el laboratorio. Vive en Conflux eSpace, se opera en Swappi (en su lista oficial de tokens desde el 25 de noviembre) y sí, nació como un meme en tributo a Forgivenever. On-chain sigue llevando ese nombre, y estoy bien con eso: el nombre es el origen, el trabajo es el punto.</p>
+      <p>Tenerlo te da la primera palabra sobre lo que construimos y el primer acceso a las ediciones cripto de allka cuando existan. Las recompras y las quemas funcionan así: cuando al laboratorio le pagan por su trabajo, una parte de esa plata compra $FGM en Swappi, en el mercado abierto. Quemamos una parte, y el resto queda en la billetera de FGM Labs, pública y on-chain, para financiar lo que construimos después. Cada quema se publica en @FGMLabs con su transacción. Cuando Allka Archivo salga, el 2% de cada transacción ahí va a ir a FGM Labs, y una parte va a recomprar y quemar $FGM. Es un mecanismo de oferta, y lo voy a seguir llamando así. Sin dividendos, sin reparto de ingresos, sin promesas de precio. Si venís por una ganancia rápida, este no es el lugar para vos. Si venís a ver cómo se construye algo, llegaste temprano.</p>
     </div>
     <div class="facts">
       <div class="fact"><div class="k"><span lang="en">Network</span><span lang="es">Red</span></div><div class="v">Conflux eSpace</div></div>
       <div class="fact"><div class="k">DEX</div><div class="v"><a href="https://app.swappi.io/#/swap?outputCurrency=0x630427E7241cB373F508D3b0c653d57280e5De81" target="_blank" rel="noopener">Swappi · FGM / CFX <span class="arw">↗</span></a></div></div>
       <div class="fact"><div class="k"><span lang="en">Burns</span><span lang="es">Quemas</span></div><div class="v"><a href="https://x.com/FGMLabs" target="_blank" rel="noopener"><span lang="en">Posted on @FGMLabs</span><span lang="es">Publicadas en @FGMLabs</span> <span class="arw">↗</span></a></div></div>
       <div class="fact"><div class="k"><span lang="en">What it is</span><span lang="es">Qué es</span></div><div class="v"><span lang="en">Utility and community token</span><span lang="es">Token de utilidad y comunidad</span></div></div>
+      <div class="fact"><div class="k"><span lang="en">Bought back · Nov 4 to 27</span><span lang="es">Recomprado · 4 al 27 nov</span></div><div class="v"><span lang="en">11.82M $FGM</span><span lang="es">11,82 M $FGM</span></div></div>
+      <div class="fact"><div class="k"><span lang="en">Burned · as of Dec 1</span><span lang="es">Quemado · al 1 dic</span></div><div class="v"><span lang="en">7,256,879 $FGM · 0.73%</span><span lang="es">7.256.879 $FGM · 0,73%</span></div></div>
+      <div class="fact"><div class="k"><span lang="en">Liquidity</span><span lang="es">Liquidez</span></div><div class="v"><span lang="en">Locked on Swappi</span><span lang="es">Bloqueada en Swappi</span></div></div>
+      <div class="fact"><div class="k"><span lang="en">FGM Labs wallet</span><span lang="es">Billetera de FGM Labs</span></div><div class="v"><a href="https://evm.confluxscan.org/address/0x6a3fbd37c59b3a2937130ce0c365f52a5ee4ecd1" target="_blank" rel="noopener">ConfluxScan <span class="arw">↗</span></a></div></div>
     </div>
   </section>
 
@@ -423,25 +514,25 @@
       <article class="gate">
         <div class="top"><span class="num">GATE 01</span><h3><span lang="en">Sell-outs</span><span lang="es">Agotados</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
         <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">Runs of 200 or more pieces selling out within weeks.</p><p lang="es">Tandas de 200 piezas o más que se agotan en semanas.</p></div>
-        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">Runs of about 80 have; runs of 200 or more take months.</p><p lang="es">Las de unas 80 lo lograron; las de 200 o más tardan meses.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">Runs of about 80 have; runs of 200 or more take months. We're moving to smaller, more exclusive runs, starting with 22TWENTYTWO.</p><p lang="es">Las de unas 80 lo lograron; las de 200 o más tardan meses. Vamos a tandas más chicas y exclusivas, empezando por 22TWENTYTWO.</p></div>
       </article>
       <article class="gate">
         <div class="top"><span class="num">GATE 02</span><h3><span lang="en">Organic resale</span><span lang="es">Reventa orgánica</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
         <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">allka pieces resold above retail, regularly, without us doing anything.</p><p lang="es">Piezas de allka revendidas por encima del precio de lista, con regularidad, sin que hagamos nada.</p></div>
-        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">4 or 5 resales a month, at about retail.</p><p lang="es">4 o 5 reventas por mes, a precio de lista.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">4 or 5 resales a month at about retail, as of October. Pieces already change hands in our community, and we want that to grow.</p><p lang="es">4 o 5 reventas por mes a precio de lista, a octubre. Las piezas ya cambian de manos en nuestra comunidad, y queremos que eso crezca.</p></div>
       </article>
       <article class="gate">
         <div class="top"><span class="num">GATE 03</span><h3><span lang="en">Demand abroad</span><span lang="es">Demanda afuera</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
         <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">10 orders a month from outside Argentina through the current checkout.</p><p lang="es">10 pedidos por mes desde fuera de Argentina por el checkout actual.</p></div>
-        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">10 this year, from Mexico, Chile, Spain, Switzerland, the US and Uruguay.</p><p lang="es">10 en el año, de México, Chile, España, Suiza, Estados Unidos y Uruguay.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">10 this year as of October, from Mexico, Chile, Spain, Switzerland, the US and Uruguay. It's our main focus now: allka offers free international shipping on orders over US$300.</p><p lang="es">10 en el año a octubre, de México, Chile, España, Suiza, Estados Unidos y Uruguay. Hoy es nuestro foco principal: allka ofrece envío internacional gratis en pedidos de más de US$300.</p></div>
       </article>
       <article class="gate">
-        <div class="top"><span class="num">GATE 04</span><h3><span lang="en">Structure</span><span lang="es">Estructura</span></h3><span class="status"><i></i><span lang="en">Closed</span><span lang="es">Cerrada</span></span></div>
+        <div class="top"><span class="num">GATE 04</span><h3><span lang="en">Structure</span><span lang="es">Estructura</span></h3><span class="status open"><i></i><span lang="en">Open</span><span lang="es">Abierta</span></span></div>
         <div class="row"><span class="k"><span lang="en">Target</span><span lang="es">Meta</span></span><p lang="en">The legal and tax setup validated and paid for, so a holder claiming a garment gets a real invoice and a real export in any country.</p><p lang="es">El armado legal e impositivo validado y pagado, para que un holder que reclama una prenda reciba una factura real y una exportación real en cualquier país.</p></div>
-        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">allka invoices and exports; the Archive's own setup is not started.</p><p lang="es">allka factura y exporta; el armado propio del Archivo no está empezado.</p></div>
+        <div class="row today"><span class="k"><span lang="en">Today</span><span lang="es">Hoy</span></span><p lang="en">Open since November 17. The legal and tax setup to sell and export is complete.</p><p lang="es">Abierta desde el 17 de noviembre. El armado legal e impositivo para vender y exportar está completo.</p></div>
       </article>
     </div>
-    <p class="score"><span lang="en">Four gates, four numbers. The work of the next months is moving them.</span><span lang="es">Cuatro puertas, cuatro números. El trabajo de los próximos meses es moverlos.</span></p>
+    <p class="score"><span lang="en">One gate open, three to go. The work of the next months is moving them.</span><span lang="es">Una puerta abierta, faltan tres. El trabajo de los próximos meses es moverlas.</span></p>
   </section>
 
   <!-- 6 -->
@@ -456,25 +547,25 @@
     </div>
     <div class="timeline">
       <div class="tl">
-        <div class="d"><span lang="en">October 18</span><span lang="es">18 de octubre</span><small>2026</small></div>
+        <div class="d"><span lang="en">November 27</span><span lang="es">27 de noviembre</span><small>2026</small></div>
         <div>
-          <p lang="en">fgmrwa.com rewritten to say exactly this. Nothing in the present tense that isn't true today.</p>
-          <p lang="es">fgmrwa.com reescrita para decir exactamente esto. Nada en presente que no sea verdad hoy.</p>
-          <span class="tag"><span lang="en">Done · you're reading it</span><span lang="es">Hecho · la estás leyendo</span></span>
+          <p lang="en">The November update from @FGMLabs: buybacks, the Swappi listing, the first gate open.</p>
+          <p lang="es">La actualización de noviembre desde @FGMLabs: recompras, el listado en Swappi, la primera puerta abierta.</p>
+          <a class="tag" href="https://x.com/FGMLabs/status/2126245854486859841" target="_blank" rel="noopener"><span lang="en">Done · read it</span><span lang="es">Hecho · leela</span> <span class="arw">↗</span></a>
         </div>
       </div>
       <div class="tl">
-        <div class="d"><span lang="en">October 30</span><span lang="es">30 de octubre</span><small><span lang="en">then the last Friday of every month</span><span lang="es">y el último viernes de cada mes</span></small></div>
+        <div class="d"><span lang="en">December</span><span lang="es">Diciembre</span><small><span lang="en">then the last Friday of every month</span><span lang="es">y el último viernes de cada mes</span></small></div>
         <div>
-          <p lang="en">An update from @FGMLabs. What shipped, what didn't, where the four gates stand.</p>
-          <p lang="es">Una actualización desde @FGMLabs. Qué salió, qué no, cómo están las cuatro puertas.</p>
+          <p lang="en">The next update from @FGMLabs. What shipped, what didn't, where the four gates stand.</p>
+          <p lang="es">La próxima actualización desde @FGMLabs. Qué salió, qué no, cómo están las cuatro puertas.</p>
         </div>
       </div>
       <div class="tl">
-        <div class="d"><span lang="en">November</span><span lang="es">Noviembre</span><small>2026</small></div>
+        <div class="d"><span lang="en">Meanwhile</span><span lang="es">Mientras tanto</span><small>testnet</small></div>
         <div>
-          <p lang="en">allka's next drop. Crypto is already live at checkout; this is the first drop where we say so out loud.</p>
-          <p lang="es">El próximo drop de allka. El pago en cripto ya está activo en el checkout; este es el primer drop en el que lo decimos en voz alta.</p>
+          <p lang="en">Allka Archivo keeps getting built in the open on Conflux testnet. Dev updates land first on @AllkaStudio.</p>
+          <p lang="es">Allka Archivo se sigue construyendo a la vista en la testnet de Conflux. Las novedades de desarrollo salen primero en @AllkaStudio.</p>
         </div>
       </div>
     </div>
@@ -496,10 +587,14 @@
         <p class="note"><span lang="en">Only this address is $FGM. Verify it on the explorer before trading.</span><span lang="es">Solo esta dirección es $FGM. Verificala en el explorador antes de operar.</span></p>
       </div>
       <div class="linkrow">
-        <a href="https://evm.confluxscan.io/token/0x630427E7241cB373F508D3b0c653d57280e5De81" target="_blank" rel="noopener"><span class="k"><span lang="en">Verify</span><span lang="es">Verificar</span></span><span class="v">ConfluxScan <span class="arw">↗</span></span></a>
+        <a href="https://evm.confluxscan.org/token/0x630427E7241cB373F508D3b0c653d57280e5De81" target="_blank" rel="noopener"><span class="k"><span lang="en">Verify</span><span lang="es">Verificar</span></span><span class="v">ConfluxScan <span class="arw">↗</span></span></a>
         <a href="https://app.swappi.io/#/swap?outputCurrency=0x630427E7241cB373F508D3b0c653d57280e5De81" target="_blank" rel="noopener"><span class="k"><span lang="en">Trade</span><span lang="es">Operar</span></span><span class="v">Swappi <span class="arw">↗</span></span></a>
         <a href="https://x.com/FGMLabs" target="_blank" rel="noopener"><span class="k"><span lang="en">Updates</span><span lang="es">Actualizaciones</span></span><span class="v">@FGMLabs <span class="arw">↗</span></span></a>
         <a href="https://allka.com.ar" target="_blank" rel="noopener"><span class="k"><span lang="en">The brand</span><span lang="es">La marca</span></span><span class="v">allka.com.ar <span class="arw">↗</span></span></a>
+        <a href="https://evm.confluxscan.org/address/0x6a3fbd37c59b3a2937130ce0c365f52a5ee4ecd1" target="_blank" rel="noopener"><span class="k"><span lang="en">Buybacks</span><span lang="es">Recompras</span></span><span class="v"><span lang="en">FGM Labs wallet</span><span lang="es">Billetera de FGM Labs</span> <span class="arw">↗</span></span></a>
+        <a href="https://github.com/FGMLabs/allka-archivo" target="_blank" rel="noopener"><span class="k"><span lang="en">Code</span><span lang="es">Código</span></span><span class="v">GitHub <span class="arw">↗</span></span></a>
+        <a href="https://archivo.allka.com.ar" target="_blank" rel="noopener"><span class="k">Testnet</span><span class="v">archivo.allka.com.ar <span class="arw">↗</span></span></a>
+        <a href="https://x.com/AllkaStudio" target="_blank" rel="noopener"><span class="k">Allka Archivo</span><span class="v">@AllkaStudio <span class="arw">↗</span></span></a>
       </div>
     </div>
   </section>
